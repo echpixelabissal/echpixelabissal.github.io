@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEUNOME · Links</title>
+<meta name="theme-color" content="#050004">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ====== MUDE AS CORES AQUI ====== */
+  :root{
+    --bg:#050004;          /* fundo */
+    --accent:#e11d2e;      /* cor principal (vermelho) */
+    --accent-soft:#b3222e; /* ícones */
+    --card-a:#1c0206;      /* card topo */
+    --card-b:#0d0104;      /* card base */
+    --border:#3a0910;      /* borda dos cards */
+    --text:#f4e9ea;        /* texto principal */
+    --muted:#6b2a31;       /* texto secundário */
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{min-height:100%}
+  body{
+    background:
+      radial-gradient(ellipse 70% 40% at 50% 12%, rgba(225,29,46,.16), transparent 70%),
+      radial-gradient(ellipse 80% 50% at 50% 100%, rgba(120,8,20,.18), transparent 70%),
+      var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',system-ui,sans-serif;
+    display:flex;justify-content:center;
+    overflow-x:hidden;
+  }
+  #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  main{position:relative;z-index:1;width:100%;max-width:480px;padding:72px 22px 48px;display:flex;flex-direction:column;align-items:center}
+
+  /* avatar */
+  .avatar{position:relative;width:128px;height:128px;margin-bottom:46px}
+  .avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#8a0f1c;position:relative;z-index:2;
+    box-shadow:0 0 40px rgba(225,29,46,.45)}
+  .ring{position:absolute;border-radius:50%;border:1px solid rgba(225,29,46,.28)}
+  .ring.r1{inset:-20px;border-color:rgba(225,29,46,.22);animation:spin 18s linear infinite;border-top-color:rgba(225,29,46,.8)}
+  .ring.r2{inset:-46px;border-color:rgba(225,29,46,.10)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  h1{font-family:'Space Mono',monospace;font-weight:700;font-size:44px;letter-spacing:.2em;margin-right:-.2em;text-align:center;
+    text-shadow:0 0 24px rgba(225,29,46,.35)}
+  .sub{margin-top:26px;font-size:13px;letter-spacing:.55em;margin-right:-.55em;color:var(--muted);font-weight:500}
+
+  /* cards */
+  .links{width:100%;margin-top:58px;display:flex;flex-direction:column;gap:22px}
+  .card{
+    display:flex;align-items:center;gap:22px;width:100%;
+    padding:22px 24px;border-radius:30px;text-decoration:none;color:inherit;
+    background:linear-gradient(180deg,var(--card-a),var(--card-b));
+    border:1px solid var(--border);
+    box-shadow:0 10px 30px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,60,70,.05);
+    transition:transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .card:active,.card:hover{transform:translateY(-2px) scale(.99);border-color:var(--accent);box-shadow:0 0 28px rgba(225,29,46,.25)}
+  .ico{flex:none;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;
+    background:#1f0308;border:1px solid var(--border)}
+  .ico svg{width:26px;height:26px;fill:none;stroke:var(--accent-soft);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .ico svg.f{fill:var(--accent-soft);stroke:none}
+  .txt{flex:1;min-width:0}
+  .txt b{display:block;font-weight:500;font-size:20px;color:var(--text)}
+  .txt span{display:block;margin-top:5px;font-size:16px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chev{flex:none;width:16px;height:16px;stroke:var(--accent-soft);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+
+  /* botão redondo (TikTok) */
+  .round{margin-top:62px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
+    background:#110205;border:1px solid var(--border);text-decoration:none;transition:.2s}
+  .round:active,.round:hover{border-color:var(--accent);box-shadow:0 0 24px rgba(225,29,46,.3)}
+  .round svg{width:22px;height:22px;fill:var(--accent-soft)}
+
+  .fade{opacity:0;transform:translateY(14px);animation:in .7s forwards}
+  @keyframes in{to{opacity:1;transform:none}}
+  .links .card:nth-child(1){animation-delay:.15s}
+  .links .card:nth-child(2){animation-delay:.28s}
+  .links .card:nth-child(3){animation-delay:.41s}
+  .links .card:nth-child(4){animation-delay:.54s}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main>
+
+  <!-- FOTO: coloque sua imagem com o nome avatar.jpg na mesma pasta -->
+  <div class="avatar">
+    <div class="ring r2"></div><div class="ring r1"></div>
+    <img src="avatar.jpg" alt="avatar" onerror="this.removeAttribute('src')">
+  </div>
+
+  <!-- TROQUE O NOME -->
+  <h1>seunome</h1>
+  <div class="sub">LINKS</div>
+
+  <div class="links">
+
+    <!-- BOTÃO PRINCIPAL → DISCORD (troque o link) -->
+    <a class="card fade" href="https://discord.gg/SEUCONVITE" target="_blank" rel="noopener">
+      <div class="ico"><svg class="f" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></div>
+      <div class="txt"><b>Discord</b><span>Entre no servidor · comunidade</span></div>
+      <svg class="chev" viewBox="0 0 16 16"><path d="M5 2l6 6-6 6"/></svg>
+    </a>
+
+    <!-- LIVEPIX / DOAÇÃO (troque o link) -->
+    <a class="card fade" href="https://livepix.gg/SEUUSUARIO" target="_blank" rel="noopener">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg></div>
+      <div class="txt"><b>LivePix</b><span>Envie um incentivo via PIX</span></div>
+      <svg class="chev" viewBox="0 0 16 16"><path d="M5 2l6 6-6 6"/></svg>
+    </a>
+
+    <!-- YOUTUBE -->
+    <a class="card fade" href="https://youtube.com/@SEUCANAL" target="_blank" rel="noopener">
+      <div class="ico"><svg class="f" viewBox="0 0 24 24"><path d="M23 7.200a3 3 0 0 0-2.100-2.100C19 4.600 12 4.600 12 4.600s-7 0-8.900.5A3 3 0 0 0 1 7.200C.5 9.100.5 12 .5 12s0 2.900.5 4.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100c.5-1.900.5-4.800.5-4.800s0-2.900-.5-4.800ZM9.700 15.500v-7l6 3.500-6 3.500Z"/></svg></div>
+      <div class="txt"><b>YouTube</b><span>@seucanal</span></div>
+      <svg class="chev" viewBox="0 0 16 16"><path d="M5 2l6 6-6 6"/></svg>
+    </a>
+
+    <!-- INSTAGRAM -->
+    <a class="card fade" href="https://instagram.com/SEUUSUARIO" target="_blank" rel="noopener">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r="1" fill="currentColor"/></svg></div>
+      <div class="txt"><b>Instagram</b><span>@seuusuario</span></div>
+      <svg class="chev" viewBox="0 0 16 16"><path d="M5 2l6 6-6 6"/></svg>
+    </a>
+
+  </div>
+
+  <!-- TIKTOK (troque o link) -->
+  <a class="round fade" style="animation-delay:.7s" href="https://tiktok.com/@SEUUSUARIO" target="_blank" rel="noopener" aria-label="TikTok">
+    <svg viewBox="0 0 24 24"><path d="M16.600 2h-3.200v13.200a2.800 2.800 0 1 1-2-2.700V9.200a6 6 0 1 0 5.200 5.900V8.300a7.500 7.500 0 0 0 4.400 1.400V6.500A4.400 4.400 0 0 1 16.600 2Z"/></svg>
+  </a>
+</main>
+
+<script>
+/* partículas vermelhas flutuando no fundo */
+const c=document.getElementById('fx'),x=c.getContext('2d');let W,H,P=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}
+size();addEventListener('resize',size);
+for(let i=0;i<45;i++)P.push({x:Math.random()*1e4,y:Math.random()*1e4,r:Math.random()*1.6+.4,vx:(Math.random()-.5)*.15,vy:-Math.random()*.25-.05,a:Math.random()*.6+.2});
+(function loop(){
+  x.clearRect(0,0,W,H);
+  for(const p of P){
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
+    const px=p.x%W;
+    x.beginPath();x.arc(px,p.y%H,p.r,0,6.283);
+    x.fillStyle='rgba(225,29,46,'+p.a*.6+')';x.fill();
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
